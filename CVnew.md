@@ -15,6 +15,12 @@ Web3 DevSecOps engineer with 6+ years building and running production infrastruc
 - **Web3 infrastructure:** Ethereum execution and consensus clients (geth, Lighthouse), validators and key custody, RPC gateways and rate limiting, Kubernetes NetworkPolicies, OP Stack L2 rollups, Blockscout, multisig, EigenLayer, liquid staking.
 - **Languages & platform:** TypeScript, Python, Go, Solidity, Rust, Bash, C#, Java, PHP, SQL · Docker, Kubernetes, Nginx, PostgreSQL, Redis, Grafana, Promtail, Jenkins, GitLab CI.
 
+## Certifications & Badges
+
+- **AWS Knowledge: Security Champion** — AWS Training and Certification, Dec 2026 · [Verify on Credly](https://www.credly.com/badges/3bcd686f-82d2-41fe-97cf-ff38b7c4defe)
+- **LFD121: Developing Secure Software** — The Linux Foundation (OpenSSF), Nov 2026 · [Verify on Credly](https://www.credly.com/badges/1cce995d-ffce-4787-8f59-97466e1743db)
+- **LFS182: Securing Your Software Supply Chain with Sigstore** — The Linux Foundation (OpenSSF), Nov 2026 · [Verify on Credly](https://www.credly.com/badges/9fd301a1-79ae-4632-ae68-a0a814b26429)
+
 ## Security Engineering Projects (open source)
 
 ### [Automated Web3 DevSecOps Pipeline](https://github.com/Haxsen/automated-web3-devsecops-pipeline)

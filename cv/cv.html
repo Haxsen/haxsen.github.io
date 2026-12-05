@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hassān Ali — Web3 DevSecOps Engineer — CV</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm 12mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 9.4pt; line-height: 1.38; color: #1a1d21; }
+  a { color: inherit; text-decoration: none; }
+  a.u { color: #0b6b47; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0b6b47; padding-bottom: 7px; margin-bottom: 9px; }
+  h1 { font-size: 21pt; margin: 0; letter-spacing: -0.02em; line-height: 1.05; }
+  .role { font-size: 11.5pt; color: #0b6b47; font-weight: 600; margin-top: 2px; }
+  .contact { text-align: right; font-size: 8.6pt; color: #3b4148; line-height: 1.5; }
+  h2 { font-size: 8.4pt; text-transform: uppercase; letter-spacing: 0.12em; color: #0b6b47; margin: 10px 0 4px; padding-bottom: 2px; border-bottom: 1px solid #d6dad3; }
+  p { margin: 0 0 3px; }
+  ul { margin: 2px 0 0; padding-left: 13px; }
+  li { margin: 0 0 2px; }
+  .skills li { margin-bottom: 1.5px; }
+  .item { margin-bottom: 6px; break-inside: avoid; }
+  .head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .head b { font-size: 10pt; }
+  .meta { color: #59616a; font-size: 8.5pt; white-space: nowrap; }
+  .stack { color: #59616a; font-size: 8.3pt; font-style: italic; margin: 0 0 1px; }
+  .res { color: #1a1d21; }
+  .res b { color: #0b6b47; }
+  .tech { color: #59616a; font-size: 8.3pt; margin-top: 2px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .certs { list-style: none; padding-left: 0; }
+  .certs li { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Hassān Ali</h1>
+    <div class="role">Web3 DevSecOps Engineer</div>
+  </div>
+  <div class="contact">
+    <a href="mailto:haxsenmail@gmail.com">haxsenmail@gmail.com</a> · <a href="tel:+923175052069">+92 317 505 2069</a><br>
+    <a class="u" href="https://haxsen.github.io">haxsen.github.io</a> · <a class="u" href="https://github.com/haxsen">github.com/haxsen</a><br>
+    <a class="u" href="https://www.linkedin.com/in/haxsen/">linkedin.com/in/haxsen</a> · <a class="u" href="https://t.me/haxsen">t.me/haxsen</a><br>
+    Islamabad, Pakistan · Remote (UTC+5)
+  </div>
+</header>
+
+<h2>Summary</h2>
+<p>Web3 DevSecOps engineer with 6+ years building and running production infrastructure, including two years as an SRE at Puffer Finance (EigenLayer liquid restaking). I secure the path from commit to chain: CI/CD security gates for smart contracts (Slither, Mythril, Foundry fuzzing), keyless deployments signed in AWS KMS via GitHub OIDC, policy as code (OPA, Checkov), and hardened Ethereum node infrastructure on Terraform and Kubernetes. I prove controls work with canaries and tests rather than assuming they do.</p>
+
+<h2>Core Skills</h2>
+<ul class="skills">
+  <li><b>Smart contract security:</b> Slither, Mythril, Foundry fuzz &amp; stateful invariant testing, coverage gates, reentrancy and access-control review, Solidity.</li>
+  <li><b>CI/CD &amp; supply chain:</b> GitHub Actions hardening (permissions: {}, SHA pinning, OIDC), TruffleHog, Gitleaks (custom Web3 rules), cosign / Sigstore, zizmor, actionlint, harden-runner, Dependabot / Renovate.</li>
+  <li><b>Cloud &amp; IaC security:</b> Terraform; AWS IAM, KMS, Secrets Manager, WAF, EKS, ECS, EC2, Lambda, S3 Object Lock, EventBridge; GCP; OPA / Conftest, Checkov, TFLint.</li>
+  <li><b>Web3 infrastructure:</b> geth, Lighthouse, validators &amp; key custody, RPC gateways and rate limiting, Kubernetes NetworkPolicies, OP Stack L2 rollups, Blockscout, multisig, EigenLayer, liquid staking.</li>
+  <li><b>Languages &amp; platform:</b> TypeScript, Python, Go, Solidity, Rust, Bash, C#, Java, PHP, SQL · Docker, Kubernetes, Nginx, PostgreSQL, Redis, Grafana, Jenkins, GitLab CI.</li>
+</ul>
+
+<h2>Certifications &amp; Badges · verifiable on Credly</h2>
+<ul class="certs">
+  <li><span><b><a class="u" href="https://www.credly.com/badges/3bcd686f-82d2-41fe-97cf-ff38b7c4defe">AWS Knowledge: Security Champion</a></b> — AWS Training and Certification</span><span class="meta">Dec 2026</span></li>
+  <li><span><b><a class="u" href="https://www.credly.com/badges/1cce995d-ffce-4787-8f59-97466e1743db">LFD121: Developing Secure Software</a></b> — The Linux Foundation (OpenSSF)</span><span class="meta">Nov 2026</span></li>
+  <li><span><b><a class="u" href="https://www.credly.com/badges/9fd301a1-79ae-4632-ae68-a0a814b26429">LFS182: Securing Your Software Supply Chain with Sigstore</a></b> — The Linux Foundation (OpenSSF)</span><span class="meta">Nov 2026</span></li>
+</ul>
+
+<h2>Security Engineering Projects · open source</h2>
+<div class="item">
+  <div class="head"><b><a class="u" href="https://github.com/Haxsen/automated-web3-devsecops-pipeline">Automated Web3 DevSecOps Pipeline</a></b></div>
+  <p class="stack">GitHub Actions · Foundry · Slither · Mythril · TruffleHog · Gitleaks · Checkov · OPA · AWS KMS · OIDC</p>
+  <ul>
+    <li>Built a security gauntlet that blocks merges and deploys behind one required check: secret scanning across full git history, Slither and Mythril, 10k-run Foundry fuzzing and invariants, and Checkov, TFLint and OPA on the Terraform.</li>
+    <li>Added scanner canaries that feed each tool a known-bad input every run; this exposed Mythril exiting 0 on a crash, which would have left a naive gate green while analysing nothing.</li>
+    <li>Made deployments keyless: a non-exportable secp256k1 key in AWS KMS, 15-minute OIDC credentials, and Rego policies enforcing separation of duties between key administration and kms:Sign.</li>
+    <li class="res"><b>Results:</b> 23/23 Foundry tests at 100% line and branch coverage · 0 Slither and 0 Mythril findings · Checkov 80 passed / 0 failed · 23/23 OPA tests.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><b><a class="u" href="https://github.com/Haxsen/secure-eth-node-infra---terraform-and-k8s">Hardened Ethereum Node Infrastructure (Terraform + EKS)</a></b></div>
+  <p class="stack">Terraform · AWS EKS · WAFv2 · KMS · Secrets Manager · Kubernetes · OpenResty/Lua · geth · Lighthouse · OPA</p>
+  <ul>
+    <li>Put a public JSON-RPC behind four layers of defence: AWS WAF, ALB with TLS 1.3, an OpenResty/Lua JSON-RPC firewall (hashed API keys, per-IP and per-tenant rate limits, method allowlist, eth_getLogs range caps) and default-deny NetworkPolicies.</li>
+    <li>Kept validator keys out of etcd, Terraform state and disk: Secrets Manager + KMS → Secrets Store CSI → tmpfs, with a KMS policy that denies decrypt to all but the validator's IRSA role.</li>
+    <li>Prevented slashing with a single-replica StatefulSet, doppelganger protection and a validator that fails closed without its slashing database; isolated signing nodes with no internet egress.</li>
+    <li class="res"><b>Results:</b> Checkov 978 checks / 0 failed · 44/44 Rego tests · mutation test caught 10/10 injected misconfigurations · real-client tests caught two bugs review missed.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><b><a class="u" href="https://github.com/Haxsen/automated-multi_chain-smartcontract-release-and-key-management-engine">Multi-Chain Smart Contract Release &amp; Key Management Engine</a></b></div>
+  <p class="stack">Foundry · Python · Terraform · AWS KMS · IAM OIDC · Secrets Manager · S3 Object Lock · EventBridge · OPA · cosign</p>
+  <ul>
+    <li>Deploys one contract to Ethereum, Arbitrum and Optimism at a single CREATE2 address, signed inside an AWS KMS HSM, with an OPA gate on the release plan before any credential is issued.</li>
+    <li>Refuses to sign on a wrong chain ID, gas above ceiling or an unpinned signer; verifies live bytecode and owner on-chain and source on Etherscan V2.</li>
+    <li>Writes a cosign-signed manifest to an S3 Object Lock (WORM) ledger; a daily drift audit opens incidents, and EventBridge alerts fire on every kms:Sign and key-policy change.</li>
+    <li class="res"><b>Results:</b> real 3-chain end-to-end release in CI · 69 engine tests, 31 OPA tests, 28 Solidity tests + 4 invariants · Checkov 114 passed / 0 failed.</li>
+  </ul>
+</div>
+
+<h2>Experience</h2>
+<div class="item">
+  <div class="head"><b>Founder &amp; Platform Engineer · Haxsen Capital</b><span class="meta">Independent · Feb 2026 – Present</span></div>
+  <ul>
+    <li>Open-sourced the three Web3 DevSecOps reference builds above.</li>
+    <li>Built hxQuant, an ML crypto trading engine: a research pipeline on seven years of 1-minute market data with walk-forward training and a 20-check audit of every simulated trade; live with real money on isolated Bybit sub-accounts since Nov 2026.</li>
+    <li>Designing hxSLST, an ERC-4626 vault that allocates ETH across liquid-staking tokens; built an LST performance dashboard (Go, Next.js, Terraform).</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><b>Site Reliability Engineer (Backend / DevOps) · <a class="u" href="https://puffer.fi">Puffer Finance</a></b><span class="meta">Remote · Mar 2024 – Feb 2026</span></div>
+  <ul>
+    <li>Designed and shipped the automated ETH withdrawal service that calls protocol contracts on schedule (TypeScript, AWS ECS, Secrets Manager, CloudWatch), resolving a liquidity bottleneck.</li>
+    <li>Cut infrastructure cost by $5,000/month by leading the backend migration from AWS to GCP with Terraform.</li>
+    <li>Built a Slack app for database access requests with approvals, tightening production access control and audit.</li>
+    <li>Ran 7+ services across staging and production (ECS, EC2, Lambda) against 99.9% uptime SLOs.</li>
+    <li>Deployed the UniFi testnet: an OP Stack L2 rollup with a Blockscout explorer, on EC2 with Nginx, ACM TLS and Docker Compose.</li>
+  </ul>
+  <p class="tech">TypeScript, Python, Node.js, PostgreSQL, Docker, AWS, GCP, Terraform, GitHub Actions, Ethers.js, EigenLayer, multisig</p>
+</div>
+<div class="item">
+  <div class="head"><b>Software Engineer (Backend / DevOps) · <a class="u" href="https://www.worldwar0x.com/">Curfluffle — World War 0x</a></b><span class="meta">Remote · Jan 2023 – Mar 2024</span></div>
+  <ul>
+    <li>Built the backend and release infrastructure for a multiplayer shooter with Solana wallet and NFT features, shipped on PC, WebGL, iOS and Android.</li>
+    <li>Improved game security by moving logic to a PHP + MySQL backend server; raised runtime performance 135%; led a team of four.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><b>Computer Engineer (Full-stack) · Government of Pakistan (R&amp;D)</b><span class="meta">Hybrid · Oct 2020 – Jan 2023</span></div>
+  <ul>
+    <li>Designed two weapon-training simulators (ATGM, sniper rifle) with custom Arduino and MPU6050 sensor hardware; inducted into service, saving over $1M, with 95%+ user satisfaction.</li>
+  </ul>
+</div>
+<div class="two">
+  <div class="item">
+    <div class="head"><b>Freelance Engineer · Colto SRL</b><span class="meta">Oct 2021 – Jan 2023</span></div>
+    <ul><li>Developed Scooby-Doo Funfair Scare for Cartoon Network UK; cut load times about 5x.</li></ul>
+  </div>
+  <div class="item">
+    <div class="head"><b>GSoC Contributor · XWiki</b><span class="meta">May – Sep 2020</span></div>
+    <ul><li>Built the GitHub Importer extension (Java) with Jenkins CI and 87% test coverage.</li></ul>
+  </div>
+</div>
+
+<h2>Other Projects</h2>
+<ul>
+  <li><b><a class="u" href="https://eth-staking-analytics-frontend.onrender.com/">LST Analytics Dashboard</a></b>: Ethereum liquid-staking token tracker (Go, Next.js, Terraform). <a class="u" href="https://github.com/Haxsen/HxnETHstakingAnalyticsApp">Source</a></li>
+  <li><b><a class="u" href="https://testnet-unifi-explorer.puffer.fi/">Puffer UniFi testnet</a></b>: OP Stack L2 rollup and Blockscout explorer, deployed and operated.</li>
+  <li><b><a class="u" href="https://haxsen.github.io/hxquant">hxQuant</a></b> and <b><a class="u" href="https://haxsen.github.io/hxslst">hxSLST</a></b>: my trading and liquid-staking products · <b>Simple Bank</b>: Solidity contracts with Python and Rust backends.</li>
+</ul>
+
+<h2>Education</h2>
+<p><b>BSc Computer Engineering</b> — National University of Sciences and Technology (NUST), Islamabad, Pakistan</p>
+</body>
+</html>

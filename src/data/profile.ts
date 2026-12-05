@@ -159,6 +159,61 @@ export const CAPABILITIES = [
 export const LANGUAGES = ['TypeScript', 'Python', 'Go', 'Solidity', 'Rust', 'Bash', 'C#', 'Java', 'PHP', 'SQL']
 export const PLATFORM = ['Docker', 'Kubernetes', 'AWS', 'GCP', 'Azure', 'Nginx', 'PostgreSQL', 'Redis', 'Grafana', 'Promtail', 'Jenkins', 'GitLab CI']
 
+export interface Certification {
+  /** Official badge name, exactly as Credly issues it */
+  name: string
+  /** Short display name */
+  short: string
+  issuer: string
+  /** ISO date the badge was issued (from Credly) */
+  date: string
+  issued: string
+  /** Public Credly record; anyone can verify the badge here */
+  url: string
+  /** Badge artwork, copied into /public/badges */
+  image: string
+  covers: string
+  appliedIn: { label: string; href: string }
+}
+
+// Newest first. Add new badges here; the home page, JSON-LD and hero strip read from this list.
+// Keep CVnew.md and cv/cv.html in step, then reprint the PDF (see README).
+export const CERTIFICATIONS: Certification[] = [
+  {
+    name: 'AWS Knowledge: Security Champion – Training Badge',
+    short: 'AWS Security Champion',
+    issuer: 'Amazon Web Services Training and Certification',
+    date: '2026-12-04',
+    issued: 'Dec 2026',
+    url: 'https://www.credly.com/badges/3bcd686f-82d2-41fe-97cf-ff38b7c4defe',
+    image: '/badges/aws-security-champion.png',
+    covers: 'AWS IAM, Key Management Service, the shared responsibility model, threat modelling and security governance.',
+    appliedIn: { label: 'Keyless deploys signed in AWS KMS', href: '#pipeline' },
+  },
+  {
+    name: 'LFD121: Developing Secure Software',
+    short: 'Developing Secure Software (LFD121)',
+    issuer: 'The Linux Foundation · OpenSSF',
+    date: '2026-11-28',
+    issued: 'Nov 2026',
+    url: 'https://www.credly.com/badges/1cce995d-ffce-4787-8f59-97466e1743db',
+    image: '/badges/lfd121-developing-secure-software.png',
+    covers: 'Secure design principles, supply-chain evaluation, security verification and handling vulnerability reports.',
+    appliedIn: { label: 'Defence in depth for a public RPC', href: '#node-infra' },
+  },
+  {
+    name: 'LFS182: Securing Your Software Supply Chain with Sigstore',
+    short: 'Software Supply Chain with Sigstore (LFS182)',
+    issuer: 'The Linux Foundation · OpenSSF',
+    date: '2026-11-23',
+    issued: 'Nov 2026',
+    url: 'https://www.credly.com/badges/9fd301a1-79ae-4632-ae68-a0a814b26429',
+    image: '/badges/lfs182-sigstore.png',
+    covers: 'Signing and verifying software with Sigstore: Cosign, Fulcio certificates and the Rekor transparency log.',
+    appliedIn: { label: 'cosign-signed release manifests', href: '#release-engine' },
+  },
+]
+
 export interface Role {
   company: string
   url?: string

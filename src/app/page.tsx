@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
   CAPABILITIES,
+  CERTIFICATIONS,
   EDUCATION,
   EXPERIENCE,
   HERO_STATS,
@@ -36,7 +37,15 @@ const jsonLd = {
   email: `mailto:${PERSON.email}`,
   sameAs: [PERSON.github, PERSON.linkedin, PERSON.telegram],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'National University of Sciences and Technology' },
-  knowsAbout: ['DevSecOps', 'Smart contract security', 'Terraform', 'AWS KMS', 'Kubernetes', 'Ethereum', 'CI/CD security'],
+  knowsAbout: ['DevSecOps', 'Smart contract security', 'Terraform', 'AWS KMS', 'Kubernetes', 'Ethereum', 'CI/CD security', 'Software supply chain security', 'Sigstore'],
+  hasCredential: CERTIFICATIONS.map((c) => ({
+    '@type': 'EducationalOccupationalCredential',
+    name: c.name,
+    credentialCategory: 'badge',
+    url: c.url,
+    dateCreated: c.date,
+    recognizedBy: { '@type': 'Organization', name: c.issuer.split(' · ')[0] },
+  })),
 }
 
 function SectionHead({ id, eyebrow, title, intro }: { id?: string; eyebrow: string; title: string; intro?: string }) {
@@ -108,6 +117,20 @@ export default function Home() {
                 </a>
               </li>
             </ul>
+            <a
+              href="#credentials"
+              className="mt-6 inline-flex max-w-full items-center gap-3 rounded-lg border border-line bg-panel/70 py-1.5 pl-1.5 pr-3 text-sm text-ink2 transition-colors hover:border-ink2/50 hover:text-ink"
+            >
+              <span className="flex flex-none -space-x-2" aria-hidden="true">
+                {CERTIFICATIONS.map((c) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={c.url} src={c.image} alt="" width={32} height={32} className="h-8 w-8 rounded-full bg-bg object-contain ring-2 ring-bg" />
+                ))}
+              </span>
+              <span>
+                {CERTIFICATIONS.length} verified credentials <span className="text-muted">· AWS security, secure software, Sigstore</span>
+              </span>
+            </a>
           </div>
 
           {/* Security gate terminal: real results from the pipeline repo */}
@@ -178,7 +201,7 @@ export default function Home() {
 
           <div className="space-y-6">
             {SECURITY_PROJECTS.map((p, i) => (
-              <article key={p.id} className="card overflow-hidden">
+              <article key={p.id} id={p.id} className="card overflow-hidden">
                 <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_20rem]">
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
@@ -266,6 +289,47 @@ export default function Home() {
               <span className="eyebrow mr-2">Platform</span>
               {PLATFORM.join(' · ')}
             </p>
+          </div>
+
+          <div id="credentials" className="mt-16">
+            <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <h3 className="text-xl font-semibold tracking-tight text-ink">Verified credentials</h3>
+              <p className="text-sm text-muted">Each badge links to its public Credly record.</p>
+            </div>
+            <ul className="grid gap-4 md:grid-cols-3">
+              {CERTIFICATIONS.map((c) => (
+                <li key={c.url} className="card flex flex-col p-5">
+                  <div className="flex items-start gap-4">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={c.image} alt={`${c.name} badge`} width={72} height={72} loading="lazy" className="h-[72px] w-[72px] flex-none object-contain" />
+                    <div className="min-w-0">
+                      <h4 className="font-semibold leading-snug text-ink">{c.short}</h4>
+                      <p className="mt-1 text-xs leading-snug text-muted">
+                        {c.issuer} ·{' '}
+                        <time dateTime={c.date} className="whitespace-nowrap">
+                          {c.issued}
+                        </time>
+                      </p>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-ink2">{c.covers}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink2">
+                    <span className="text-muted">Applied in: </span>
+                    <a href={c.appliedIn.href} className="link">
+                      {c.appliedIn.label}
+                    </a>
+                  </p>
+                  <a
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-accent hover:underline"
+                  >
+                    <CheckIcon className="h-3.5 w-3.5" /> Verify on Credly <ArrowIcon />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
