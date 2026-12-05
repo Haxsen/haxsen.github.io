@@ -10,13 +10,14 @@ Web3 DevSecOps engineer with 6+ years building and running production infrastruc
 ## Core Skills
 
 - **Smart contract security:** Slither, Mythril, Foundry (fuzz and stateful invariant testing), coverage gates, reentrancy and access-control review, Solidity.
-- **CI/CD & supply chain security:** GitHub Actions hardening (`permissions: {}`, SHA pinning, OIDC), TruffleHog, Gitleaks (custom Web3 rules), cosign / Sigstore, zizmor, actionlint, harden-runner, Dependabot / Renovate.
+- **CI/CD & supply chain security:** GitHub Actions hardening (`permissions: {}`, SHA pinning, OIDC), TruffleHog, Gitleaks (custom Web3 rules), cosign / Sigstore, post-quantum ML-DSA signing, zizmor, actionlint, harden-runner, Dependabot / Renovate.
 - **Cloud & IaC security:** Terraform, AWS (IAM, KMS, Secrets Manager, WAF, EKS, ECS, EC2, Lambda, S3 Object Lock, EventBridge), GCP, OPA / Conftest, Checkov, TFLint.
 - **Web3 infrastructure:** Ethereum execution and consensus clients (geth, Lighthouse), validators and key custody, RPC gateways and rate limiting, Kubernetes NetworkPolicies, OP Stack L2 rollups, Blockscout, multisig, EigenLayer, liquid staking.
 - **Languages & platform:** TypeScript, Python, Go, Solidity, Rust, Bash, C#, Java, PHP, SQL · Docker, Kubernetes, Nginx, PostgreSQL, Redis, Grafana, Promtail, Jenkins, GitLab CI.
 
 ## Certifications & Badges
 
+- **Quantum-Safe Encryption Essentials** — IBM, Dec 2026 · [Verify on Credly](https://www.credly.com/badges/68e57298-e844-43d2-92e9-104ae443266a)
 - **AWS Knowledge: Security Champion** — AWS Training and Certification, Dec 2026 · [Verify on Credly](https://www.credly.com/badges/3bcd686f-82d2-41fe-97cf-ff38b7c4defe)
 - **LFD121: Developing Secure Software** — The Linux Foundation (OpenSSF), Nov 2026 · [Verify on Credly](https://www.credly.com/badges/1cce995d-ffce-4787-8f59-97466e1743db)
 - **LFS182: Securing Your Software Supply Chain with Sigstore** — The Linux Foundation (OpenSSF), Nov 2026 · [Verify on Credly](https://www.credly.com/badges/9fd301a1-79ae-4632-ae68-a0a814b26429)
@@ -38,11 +39,12 @@ Web3 DevSecOps engineer with 6+ years building and running production infrastruc
 - Results: Checkov 978 checks / 0 failed; 44/44 Rego tests; a mutation test caught 10/10 injected misconfigurations; testing against the real clients caught two bugs that review had missed.
 
 ### [Multi-Chain Smart Contract Release & Key Management Engine](https://github.com/Haxsen/automated-multi_chain-smartcontract-release-and-key-management-engine)
-*Foundry, Python, Terraform, AWS KMS, IAM OIDC, Secrets Manager, S3 Object Lock, EventBridge, OPA, cosign*
+*Foundry, Python, Terraform, AWS KMS, ML-DSA (FIPS 204), IAM OIDC, Secrets Manager, S3 Object Lock, EventBridge, OPA, cosign*
 - Deploys one contract to Ethereum, Arbitrum and Optimism at a single CREATE2 address, signed inside an AWS KMS HSM, with an OPA gate on the release plan that runs before any credential is issued.
 - Refuses to sign on a wrong chain ID, gas above ceiling or an unpinned signer; verifies live bytecode and owner on-chain and source on Etherscan V2.
-- Writes a cosign-signed manifest to an S3 Object Lock (WORM) ledger; a daily drift audit opens incidents, and EventBridge alerts fire on every `kms:Sign` and key-policy change.
-- Results: real 3-chain end-to-end release in CI; 69 engine tests, 31 OPA tests, 28 Solidity tests and 4 stateful invariants; Checkov 114 passed / 0 failed.
+- Signs every release record twice (hybrid): keyless with cosign and with quantum-safe ML-DSA-65 (NIST FIPS 204) from a KMS key, verified against a public key pinned in the repo; records go to an S3 Object Lock (WORM) ledger.
+- A daily drift audit verifies the records and opens incidents, and EventBridge alerts fire on every `kms:Sign` and key-policy change.
+- Results: real 3-chain end-to-end release in CI, including a forged-record test; 100 engine tests (real ML-DSA), 45 OPA tests, 28 Solidity tests and 4 stateful invariants; Checkov 128 passed / 0 failed.
 
 ## Experience
 

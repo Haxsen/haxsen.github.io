@@ -106,8 +106,8 @@ export const SECURITY_PROJECTS: SecurityProject[] = [
     name: 'Multi-Chain Release & Key Management Engine',
     repo: 'https://github.com/Haxsen/automated-multi_chain-smartcontract-release-and-key-management-engine',
     oneLiner:
-      'Deploys one contract to Ethereum, Arbitrum and Optimism at a single deterministic address, signed inside an AWS KMS HSM, policy-gated before any credential exists, and verified on-chain and on Etherscan.',
-    stops: 'Deployer key compromise · wrong-chain signing · tampered releases · silent takeover',
+      'Deploys one contract to Ethereum, Arbitrum and Optimism at a single deterministic address, signed inside an AWS KMS HSM, policy-gated before any credential exists, verified on-chain and on Etherscan, and recorded under a quantum-safe signature.',
+    stops: 'Deployer key compromise · wrong-chain signing · tampered or forged release records · silent takeover',
     highlights: [
       {
         title: 'HSM-backed signing',
@@ -118,22 +118,22 @@ export const SECURITY_PROJECTS: SecurityProject[] = [
         body: 'Chain-id check, gas ceiling, signer pinning, balance check and simulation run before anything is signed. Point an RPC at the wrong chain and the engine refuses to sign.',
       },
       {
-        title: 'Tamper-evident releases',
-        body: 'Each release writes a manifest + sha256, signed keyless with cosign and stored in an S3 Object Lock (WORM) ledger. Live bytecode is diffed against the build artifact.',
+        title: 'Quantum-safe, tamper-evident records',
+        body: 'Every release manifest is signed twice: keyless with cosign, and with ML-DSA-65 (NIST FIPS 204) from a non-exportable KMS key, checked against a public key pinned in the repo. Records go to an S3 Object Lock (WORM) ledger; forging one means breaking both signatures.',
       },
       {
         title: 'Detection & drift',
-        body: 'A daily job re-checks bytecode, owner and pause state on every chain and opens an incident on drift. EventBridge → SNS alerts on every kms:Sign and key-policy change.',
+        body: 'A daily job verifies the baseline record’s ML-DSA signature, re-checks bytecode, owner and pause state on every chain and opens an incident on drift. EventBridge → SNS alerts on every kms:Sign and key-policy change.',
       },
     ],
     verified: [
       'Real 3-chain end-to-end release in CI',
-      '69 engine tests · 31 OPA tests',
+      '100 engine tests incl. real ML-DSA · 45 OPA tests',
       '28 Solidity tests · 4 stateful invariants',
-      'Checkov 114 passed · 0 failed',
-      'Idempotent re-runs · drift & wrong-chain tests',
+      'Checkov 128 passed · 0 failed',
+      'Idempotent re-runs · forged-record, drift & wrong-chain tests',
     ],
-    stack: ['Foundry', 'Python', 'Terraform', 'AWS KMS', 'IAM OIDC', 'Secrets Manager', 'S3 Object Lock', 'EventBridge', 'OPA', 'cosign / Sigstore', 'Etherscan V2'],
+    stack: ['Foundry', 'Python', 'Terraform', 'AWS KMS', 'ML-DSA (FIPS 204)', 'IAM OIDC', 'Secrets Manager', 'S3 Object Lock', 'EventBridge', 'OPA', 'cosign / Sigstore', 'Etherscan V2'],
   },
 ]
 
@@ -144,7 +144,7 @@ export const CAPABILITIES = [
   },
   {
     area: 'CI/CD & supply chain',
-    items: ['GitHub Actions hardening', 'OIDC, no stored cloud keys', 'TruffleHog & Gitleaks (custom Web3 rules)', 'cosign / Sigstore signing', 'SHA pinning, zizmor, harden-runner'],
+    items: ['GitHub Actions hardening', 'OIDC, no stored cloud keys', 'TruffleHog & Gitleaks (custom Web3 rules)', 'cosign / Sigstore + post-quantum ML-DSA signing', 'SHA pinning, zizmor, harden-runner'],
   },
   {
     area: 'Cloud & IaC security',
@@ -173,12 +173,24 @@ export interface Certification {
   /** Badge artwork, copied into /public/badges */
   image: string
   covers: string
-  appliedIn: { label: string; href: string }
+  /** Project on this page that uses the skill. Leave it out until one does. */
+  appliedIn?: { label: string; href: string }
 }
 
 // Newest first. Add new badges here; the home page, JSON-LD and hero strip read from this list.
 // Keep CVnew.md and cv/cv.html in step, then reprint the PDF (see README).
 export const CERTIFICATIONS: Certification[] = [
+  {
+    name: 'Quantum-Safe Encryption Essentials',
+    short: 'Quantum-Safe Encryption Essentials',
+    issuer: 'IBM',
+    date: '2026-12-05',
+    issued: 'Dec 2026',
+    url: 'https://www.credly.com/badges/68e57298-e844-43d2-92e9-104ae443266a',
+    image: '/badges/ibm-quantum-safe-encryption-essentials.png',
+    covers: 'Today’s symmetric and public-key encryption, why quantum computers threaten it, which algorithms are quantum-safe and how organisations migrate to them.',
+    appliedIn: { label: 'ML-DSA-signed release records', href: '#release-engine' },
+  },
   {
     name: 'AWS Knowledge: Security Champion – Training Badge',
     short: 'AWS Security Champion',

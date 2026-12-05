@@ -37,7 +37,7 @@ const jsonLd = {
   email: `mailto:${PERSON.email}`,
   sameAs: [PERSON.github, PERSON.linkedin, PERSON.telegram],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'National University of Sciences and Technology' },
-  knowsAbout: ['DevSecOps', 'Smart contract security', 'Terraform', 'AWS KMS', 'Kubernetes', 'Ethereum', 'CI/CD security', 'Software supply chain security', 'Sigstore'],
+  knowsAbout: ['DevSecOps', 'Smart contract security', 'Terraform', 'AWS KMS', 'Kubernetes', 'Ethereum', 'CI/CD security', 'Software supply chain security', 'Sigstore', 'Post-quantum cryptography'],
   hasCredential: CERTIFICATIONS.map((c) => ({
     '@type': 'EducationalOccupationalCredential',
     name: c.name,
@@ -128,7 +128,7 @@ export default function Home() {
                 ))}
               </span>
               <span>
-                {CERTIFICATIONS.length} verified credentials <span className="text-muted">· AWS security, secure software, Sigstore</span>
+                {CERTIFICATIONS.length} verified credentials <span className="text-muted">· AWS, Linux Foundation, IBM</span>
               </span>
             </a>
           </div>
@@ -296,7 +296,7 @@ export default function Home() {
               <h3 className="text-xl font-semibold tracking-tight text-ink">Verified credentials</h3>
               <p className="text-sm text-muted">Each badge links to its public Credly record.</p>
             </div>
-            <ul className="grid gap-4 md:grid-cols-3">
+            <ul className="grid gap-4 md:grid-cols-2">
               {CERTIFICATIONS.map((c) => (
                 <li key={c.url} className="card flex flex-col p-5">
                   <div className="flex items-start gap-4">
@@ -313,12 +313,14 @@ export default function Home() {
                     </div>
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-ink2">{c.covers}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-ink2">
-                    <span className="text-muted">Applied in: </span>
-                    <a href={c.appliedIn.href} className="link">
-                      {c.appliedIn.label}
-                    </a>
-                  </p>
+                  {c.appliedIn && (
+                    <p className="mt-3 text-sm leading-relaxed text-ink2">
+                      <span className="text-muted">Applied in: </span>
+                      <a href={c.appliedIn.href} className="link">
+                        {c.appliedIn.label}
+                      </a>
+                    </p>
+                  )}
                   <a
                     href={c.url}
                     target="_blank"

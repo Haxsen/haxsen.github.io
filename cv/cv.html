@@ -52,7 +52,7 @@
 <h2>Core Skills</h2>
 <ul class="skills">
   <li><b>Smart contract security:</b> Slither, Mythril, Foundry fuzz &amp; stateful invariant testing, coverage gates, reentrancy and access-control review, Solidity.</li>
-  <li><b>CI/CD &amp; supply chain:</b> GitHub Actions hardening (permissions: {}, SHA pinning, OIDC), TruffleHog, Gitleaks (custom Web3 rules), cosign / Sigstore, zizmor, actionlint, harden-runner, Dependabot / Renovate.</li>
+  <li><b>CI/CD &amp; supply chain:</b> GitHub Actions hardening (permissions: {}, SHA pinning, OIDC), TruffleHog, Gitleaks (custom Web3 rules), cosign / Sigstore, post-quantum ML-DSA signing, zizmor, actionlint, harden-runner, Dependabot / Renovate.</li>
   <li><b>Cloud &amp; IaC security:</b> Terraform; AWS IAM, KMS, Secrets Manager, WAF, EKS, ECS, EC2, Lambda, S3 Object Lock, EventBridge; GCP; OPA / Conftest, Checkov, TFLint.</li>
   <li><b>Web3 infrastructure:</b> geth, Lighthouse, validators &amp; key custody, RPC gateways and rate limiting, Kubernetes NetworkPolicies, OP Stack L2 rollups, Blockscout, multisig, EigenLayer, liquid staking.</li>
   <li><b>Languages &amp; platform:</b> TypeScript, Python, Go, Solidity, Rust, Bash, C#, Java, PHP, SQL · Docker, Kubernetes, Nginx, PostgreSQL, Redis, Grafana, Jenkins, GitLab CI.</li>
@@ -60,6 +60,7 @@
 
 <h2>Certifications &amp; Badges · verifiable on Credly</h2>
 <ul class="certs">
+  <li><span><b><a class="u" href="https://www.credly.com/badges/68e57298-e844-43d2-92e9-104ae443266a">Quantum-Safe Encryption Essentials</a></b> — IBM</span><span class="meta">Dec 2026</span></li>
   <li><span><b><a class="u" href="https://www.credly.com/badges/3bcd686f-82d2-41fe-97cf-ff38b7c4defe">AWS Knowledge: Security Champion</a></b> — AWS Training and Certification</span><span class="meta">Dec 2026</span></li>
   <li><span><b><a class="u" href="https://www.credly.com/badges/1cce995d-ffce-4787-8f59-97466e1743db">LFD121: Developing Secure Software</a></b> — The Linux Foundation (OpenSSF)</span><span class="meta">Nov 2026</span></li>
   <li><span><b><a class="u" href="https://www.credly.com/badges/9fd301a1-79ae-4632-ae68-a0a814b26429">LFS182: Securing Your Software Supply Chain with Sigstore</a></b> — The Linux Foundation (OpenSSF)</span><span class="meta">Nov 2026</span></li>
@@ -88,12 +89,12 @@
 </div>
 <div class="item">
   <div class="head"><b><a class="u" href="https://github.com/Haxsen/automated-multi_chain-smartcontract-release-and-key-management-engine">Multi-Chain Smart Contract Release &amp; Key Management Engine</a></b></div>
-  <p class="stack">Foundry · Python · Terraform · AWS KMS · IAM OIDC · Secrets Manager · S3 Object Lock · EventBridge · OPA · cosign</p>
+  <p class="stack">Foundry · Python · Terraform · AWS KMS · ML-DSA (FIPS 204) · IAM OIDC · Secrets Manager · S3 Object Lock · EventBridge · OPA · cosign</p>
   <ul>
     <li>Deploys one contract to Ethereum, Arbitrum and Optimism at a single CREATE2 address, signed inside an AWS KMS HSM, with an OPA gate on the release plan before any credential is issued.</li>
     <li>Refuses to sign on a wrong chain ID, gas above ceiling or an unpinned signer; verifies live bytecode and owner on-chain and source on Etherscan V2.</li>
-    <li>Writes a cosign-signed manifest to an S3 Object Lock (WORM) ledger; a daily drift audit opens incidents, and EventBridge alerts fire on every kms:Sign and key-policy change.</li>
-    <li class="res"><b>Results:</b> real 3-chain end-to-end release in CI · 69 engine tests, 31 OPA tests, 28 Solidity tests + 4 invariants · Checkov 114 passed / 0 failed.</li>
+    <li>Signs every release record twice (hybrid): keyless with cosign and with quantum-safe ML-DSA-65 (NIST FIPS 204) from a KMS key, verified against a pinned public key; records go to an S3 Object Lock (WORM) ledger, a daily drift audit verifies them, and EventBridge alerts fire on every kms:Sign.</li>
+    <li class="res"><b>Results:</b> real 3-chain end-to-end release in CI incl. a forged-record test · 100 engine tests (real ML-DSA), 45 OPA tests, 28 Solidity tests + 4 invariants · Checkov 128 passed / 0 failed.</li>
   </ul>
 </div>
 
