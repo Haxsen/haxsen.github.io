@@ -28,6 +28,8 @@ npm run dev      # http://localhost:3000
 npm run build    # static export to ./out
 ```
 
+`package.json` overrides `postcss` with the project's own version, because Next.js 15.5 pins postcss 8.4.31, which has known vulnerabilities. Next.js 16 ships a patched postcss, so remove the override after upgrading.
+
 ## Contact
 
 [haxsenmail@gmail.com](mailto:haxsenmail@gmail.com) · [t.me/haxsen](https://t.me/haxsen) · [linkedin.com/in/haxsen](https://www.linkedin.com/in/haxsen/)
