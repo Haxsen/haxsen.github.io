@@ -238,8 +238,8 @@ export interface Role {
 
 export const EXPERIENCE: Role[] = [
   {
-    company: 'Haxsen Capital',
-    title: 'Founder & Platform Engineer',
+    company: 'Haxsen',
+    title: 'Web3 DevSecOps Engineer',
     period: 'Feb 2026 – Present',
     mode: 'Independent',
     bullets: [

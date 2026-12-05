@@ -48,7 +48,7 @@ Web3 DevSecOps engineer with 6+ years building and running production infrastruc
 
 ## Experience
 
-### Haxsen Capital — Founder & Platform Engineer
+### Haxsen — Web3 DevSecOps Engineer
 **Independent | Feb 2026 – Present**
 - Open-sourced the three Web3 DevSecOps reference builds above.
 - Built hxQuant, an ML crypto trading engine: a research pipeline on seven years of 1-minute market data with walk-forward model training and a 20-check audit of every simulated trade. Live with real money on isolated Bybit sub-accounts since Nov 2026, with paper bots alongside for comparison.
