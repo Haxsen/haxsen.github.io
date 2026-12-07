@@ -2,14 +2,14 @@
 
 export const PERSON = {
   name: 'Hassān Ali',
-  title: 'Web3 DevSecOps Engineer',
+  title: 'DevSecOps Engineer',
   location: 'Islamabad, Pakistan · Remote (UTC+5)',
   email: 'haxsenmail@gmail.com',
   telegram: 'https://t.me/haxsen',
   linkedin: 'https://www.linkedin.com/in/haxsen/',
   github: 'https://github.com/haxsen',
   site: 'https://haxsen.github.io',
-  cvPdf: '/HassanAliWeb3DevSecOpsEngineerCV.pdf',
+  cvPdf: '/HassanAliDevSecOpsEngineerCV.pdf',
 }
 
 export const HERO_STATS = [
@@ -139,16 +139,16 @@ export const SECURITY_PROJECTS: SecurityProject[] = [
 
 export const CAPABILITIES = [
   {
-    area: 'Smart contract security',
-    items: ['Slither static analysis', 'Mythril symbolic execution', 'Foundry fuzz & invariant testing', 'Coverage gates & inline triage', 'Reentrancy / access-control review'],
-  },
-  {
     area: 'CI/CD & supply chain',
     items: ['GitHub Actions hardening', 'OIDC, no stored cloud keys', 'TruffleHog & Gitleaks (custom Web3 rules)', 'cosign / Sigstore + post-quantum ML-DSA signing', 'SHA pinning, zizmor, harden-runner'],
   },
   {
     area: 'Cloud & IaC security',
     items: ['Terraform (AWS, GCP)', 'IAM least privilege, KMS, Secrets Manager', 'OPA / Conftest policy as code', 'Checkov, TFLint', 'WAF, private EKS, VPC design'],
+  },
+  {
+    area: 'Smart contract security',
+    items: ['Slither static analysis', 'Mythril symbolic execution', 'Foundry fuzz & invariant testing', 'Coverage gates & inline triage', 'Reentrancy / access-control review'],
   },
   {
     area: 'Web3 infrastructure',
@@ -239,7 +239,7 @@ export interface Role {
 export const EXPERIENCE: Role[] = [
   {
     company: 'Haxsen',
-    title: 'Web3 DevSecOps Engineer',
+    title: 'DevSecOps Engineer',
     period: 'Feb 2026 – Present',
     mode: 'Independent',
     bullets: [

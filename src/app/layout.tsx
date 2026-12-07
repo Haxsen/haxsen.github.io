@@ -8,19 +8,22 @@ const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' })
 
 const description =
-  'Hassān Ali, Web3 DevSecOps engineer. I secure the CI/CD pipelines, signing keys and Ethereum node infrastructure that DeFi protocols run on: Slither, Mythril, Foundry, Terraform, AWS KMS, OPA and Kubernetes.'
+  'Hassān Ali, DevSecOps engineer for cloud and Web3. I secure the CI/CD pipelines, signing keys and infrastructure that move money, on-chain and off: GitHub Actions, Terraform, AWS KMS, OPA, Kubernetes, Slither and Foundry.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://haxsen.github.io'),
   title: {
-    default: 'Hassān Ali · Web3 DevSecOps Engineer',
+    default: 'Hassān Ali · DevSecOps Engineer · Cloud & Web3',
     template: '%s · Hassān Ali',
   },
   description,
   authors: [{ name: 'Hassān Ali', url: 'https://haxsen.github.io' }],
   keywords: [
-    'Web3 DevSecOps',
     'DevSecOps engineer',
+    'cloud security',
+    'AWS security',
+    'CI/CD security',
+    'Web3 DevSecOps',
     'smart contract security',
     'Slither',
     'Mythril',
@@ -34,13 +37,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Hassān Ali',
-    title: 'Hassān Ali · Web3 DevSecOps Engineer',
+    title: 'Hassān Ali · DevSecOps Engineer · Cloud & Web3',
     description,
     url: '/',
   },
   twitter: {
     card: 'summary',
-    title: 'Hassān Ali · Web3 DevSecOps Engineer',
+    title: 'Hassān Ali · DevSecOps Engineer · Cloud & Web3',
     description,
   },
 }

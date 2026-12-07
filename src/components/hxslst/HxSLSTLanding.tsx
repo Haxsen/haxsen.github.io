@@ -251,7 +251,7 @@ export default function HxSLSTLanding() {
             research; nothing here is financial advice.
           </p>
           <Link href="/" className="btn-ghost mt-6">
-            Built by Hassān Ali, Web3 DevSecOps engineer
+            Built by Hassān Ali, DevSecOps engineer
           </Link>
         </div>
       </section>

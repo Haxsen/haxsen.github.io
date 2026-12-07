@@ -1,17 +1,17 @@
-# Hassān Ali — Web3 DevSecOps Engineer
+# Hassān Ali — DevSecOps Engineer · Cloud & Web3
 
 📞 [(+92) 317 505 2069](tel:+923175052069) | ✉️ [haxsenmail@gmail.com](mailto:haxsenmail@gmail.com) | 🌐 [haxsen.github.io](https://haxsen.github.io) | 🐙 [github.com/haxsen](https://github.com/haxsen) | 🔗 [LinkedIn](https://www.linkedin.com/in/haxsen/) | 💬 [Telegram](https://t.me/haxsen)
 Islamabad, Pakistan · Remote (UTC+5)
 
 ## Summary
 
-Web3 DevSecOps engineer with 6+ years building and running production infrastructure, including two years as an SRE at Puffer Finance (EigenLayer liquid restaking). I secure the path from commit to chain: CI/CD security gates for smart contracts (Slither, Mythril, Foundry fuzzing), keyless deployments signed in AWS KMS via GitHub OIDC, policy as code (OPA, Checkov), and hardened Ethereum node infrastructure on Terraform and Kubernetes. I prove controls work with canaries and tests rather than assuming they do.
+DevSecOps engineer with 6+ years building and running production infrastructure across cloud and Web3, including two years as an SRE at Puffer Finance (EigenLayer liquid restaking). I secure the path from commit to production: CI/CD security gates (including Slither, Mythril and Foundry fuzzing for smart contracts), keyless deployments signed in AWS KMS via GitHub OIDC, policy as code (OPA, Checkov), and hardened cloud and Ethereum node infrastructure on Terraform and Kubernetes. I prove controls work with canaries and tests rather than assuming they do.
 
 ## Core Skills
 
-- **Smart contract security:** Slither, Mythril, Foundry (fuzz and stateful invariant testing), coverage gates, reentrancy and access-control review, Solidity.
 - **CI/CD & supply chain security:** GitHub Actions hardening (`permissions: {}`, SHA pinning, OIDC), TruffleHog, Gitleaks (custom Web3 rules), cosign / Sigstore, post-quantum ML-DSA signing, zizmor, actionlint, harden-runner, Dependabot / Renovate.
 - **Cloud & IaC security:** Terraform, AWS (IAM, KMS, Secrets Manager, WAF, EKS, ECS, EC2, Lambda, S3 Object Lock, EventBridge), GCP, OPA / Conftest, Checkov, TFLint.
+- **Smart contract security:** Slither, Mythril, Foundry (fuzz and stateful invariant testing), coverage gates, reentrancy and access-control review, Solidity.
 - **Web3 infrastructure:** Ethereum execution and consensus clients (geth, Lighthouse), validators and key custody, RPC gateways and rate limiting, Kubernetes NetworkPolicies, OP Stack L2 rollups, Blockscout, multisig, EigenLayer, liquid staking.
 - **Languages & platform:** TypeScript, Python, Go, Solidity, Rust, Bash, C#, Java, PHP, SQL · Docker, Kubernetes, Nginx, PostgreSQL, Redis, Grafana, Promtail, Jenkins, GitLab CI.
 
@@ -48,7 +48,7 @@ Web3 DevSecOps engineer with 6+ years building and running production infrastruc
 
 ## Experience
 
-### Haxsen — Web3 DevSecOps Engineer
+### Haxsen — DevSecOps Engineer
 **Independent | Feb 2026 – Present**
 - Open-sourced the three Web3 DevSecOps reference builds above.
 - Built hxQuant, an ML crypto trading engine: a research pipeline on seven years of 1-minute market data with walk-forward model training and a 20-check audit of every simulated trade. Live with real money on isolated Bybit sub-accounts since Nov 2026, with paper bots alongside for comparison.

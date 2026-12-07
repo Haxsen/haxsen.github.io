@@ -547,7 +547,7 @@ export default function HxQuant() {
             of profit. Bybit is named as the exchange hxQuant trades on; there is no partnership with or endorsement by Bybit.
           </p>
           <Link href="/" className="inline-flex items-center gap-2 text-sm text-ink2 hover:text-ink">
-            Built by {PERSON.name}, Web3 DevSecOps engineer <ArrowIcon />
+            Built by {PERSON.name}, DevSecOps engineer <ArrowIcon />
           </Link>
         </div>
       </section>

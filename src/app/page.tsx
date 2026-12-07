@@ -37,7 +37,7 @@ const jsonLd = {
   email: `mailto:${PERSON.email}`,
   sameAs: [PERSON.github, PERSON.linkedin, PERSON.telegram],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'National University of Sciences and Technology' },
-  knowsAbout: ['DevSecOps', 'Smart contract security', 'Terraform', 'AWS KMS', 'Kubernetes', 'Ethereum', 'CI/CD security', 'Software supply chain security', 'Sigstore', 'Post-quantum cryptography'],
+  knowsAbout: ['DevSecOps', 'Cloud security', 'Smart contract security', 'Terraform', 'AWS KMS', 'Kubernetes', 'Ethereum', 'CI/CD security', 'Software supply chain security', 'Sigstore', 'Post-quantum cryptography'],
   hasCredential: CERTIFICATIONS.map((c) => ({
     '@type': 'EducationalOccupationalCredential',
     name: c.name,
@@ -77,15 +77,15 @@ export default function Home() {
             </p>
             <h1 className="text-[2.6rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
               {PERSON.name}
-              <span className="mt-2 block text-ink2">{PERSON.title}</span>
+              <span className="mt-2 block text-[0.7em] text-ink2">{PERSON.title}</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
-              I secure the pipelines, keys and nodes that move money on-chain.
+              I secure the pipelines, keys and infrastructure that move money, on-chain and off.
             </p>
             <p className="mt-4 max-w-xl leading-relaxed text-ink2">
               6+ years building and running production infrastructure, most recently two years as an SRE at Puffer Finance, an
-              EigenLayer liquid-restaking protocol. I build CI/CD security gates for smart contracts, keyless KMS-signed
-              deployments, and hardened Ethereum node infrastructure on Terraform and Kubernetes.
+              EigenLayer liquid-restaking protocol. I build CI/CD security gates, keyless KMS-signed deployments, and hardened
+              cloud and Ethereum node infrastructure on Terraform and Kubernetes.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={PERSON.cvPdf} download className="btn-primary">
