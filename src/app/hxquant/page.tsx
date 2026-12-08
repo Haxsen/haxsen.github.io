@@ -12,7 +12,7 @@ import { ArrowIcon, CheckIcon, CrossIcon, MailIcon, TelegramIcon } from '@/compo
 export const metadata: Metadata = {
   title: 'hxQuant · ML crypto trading engine',
   description:
-    'hxQuant is a machine-learning crypto trading engine that buys sharp sell-offs and sells the recovery, inside your own Bybit account with a trade-only key that cannot withdraw. Tested on seven years of market data, now in a live pilot.',
+    'hxQuant is a machine-learning crypto trading engine that runs inside your own Bybit account, with a trade-only key that cannot withdraw. Tested on seven years of market data, now in a live pilot.',
   alternates: { canonical: '/hxquant' },
 }
 
@@ -67,11 +67,11 @@ export default function HxQuant() {
             </span>
           </p>
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-[3.4rem]">
-            A trading bot that buys crypto panics and sells the rebound, inside your own exchange account.
+            AI-driven crypto trading that runs inside your own exchange account.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink2">
-            hxQuant watches the Bybit market around the clock and steps in when a sharp sell-off is likely to recover. Your money
-            never leaves your account, and the bot has no permission to withdraw it.
+            hxQuant trades the Bybit spot market around the clock, and only when its models see an edge. Your money never leaves
+            your account, and the bot has no permission to withdraw it.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={INTEREST} className="btn-primary">
@@ -102,12 +102,11 @@ export default function HxQuant() {
         <div className="page">
           <H2 eyebrow="How it works">It trades the moments when the odds are on its side</H2>
           <p className="max-w-3xl leading-relaxed text-ink2">
-            Crypto prices often overshoot when sellers rush out, then recover. hxQuant is built to trade those moments, and to do
-            nothing the rest of the time.
+            hxQuant is selective. It trades only when its models see a clear edge, and does nothing the rest of the time.
           </p>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ['Watch', 'It monitors a broad list of Bybit coins around the clock, along with how the whole market is moving.'],
+              ['Watch', 'It monitors the market around the clock, so no opportunity is missed while you sleep.'],
               ['Choose', 'A machine-learning model, trained on years of market history, decides which opportunities are worth taking.'],
               ['Trade', 'It buys only when its conditions are met and sells by fixed, tested rules. Every position has a stop-loss.'],
               ['Wait', 'When nothing qualifies, it does nothing and your money waits. Quiet days with no trades are normal, by design.'],
@@ -142,7 +141,7 @@ export default function HxQuant() {
               <div className="card flex flex-col justify-center p-5">
                 <p className="eyebrow">Runs the strategy</p>
                 <p className="mt-2 font-semibold text-ink">hxQuant server</p>
-                <p className="mt-1 text-sm text-ink2">Places and cancels orders through your trade key, and nothing more.</p>
+                <p className="mt-1 text-sm text-ink2">Places orders through your trade key, and nothing more.</p>
               </div>
               <div className="flex items-center justify-center font-mono text-muted" aria-hidden="true">
                 <span className="hidden md:inline">→</span>
@@ -411,7 +410,7 @@ export default function HxQuant() {
             <p className="border-t border-line px-5 py-3 text-xs text-muted">Balances in USDT, as of {LIVE_AS_OF}.</p>
           </div>
           <p className="mt-6 max-w-3xl leading-relaxed text-ink2">
-            Both live accounts are down so far, mostly from a single coin that kept falling. A few weeks is far too short to judge either way: in the simulation, {LAST12_LOSING} of the last 12 months
+            Both live accounts are down so far. A few weeks is far too short to judge either way: in the simulation, {LAST12_LOSING} of the last 12 months
             lost money.
             Judge hxQuant on this table as it grows.
           </p>
@@ -424,7 +423,7 @@ export default function HxQuant() {
         <div className="page">
           <H2 id="risks" eyebrow="Risk management">Every strategy has bad days. This one is built to keep them small.</H2>
           <p className="max-w-3xl leading-relaxed text-ink2">
-            Spot trades only, a stop-loss and a time limit on every position, and your money in an account in your name. Here is
+            Spot trades only, a stop-loss on every position, and your money in an account in your name. Here is
             what can still go wrong, and how each risk is handled.
           </p>
           <ul className="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2">
@@ -434,7 +433,7 @@ export default function HxQuant() {
               ['Losing months', `Expect a few. In simulation ${12 - LAST12_LOSING} of the last 12 months were profitable: on a $10,000 stake the winning months made ${usd(LAST12_GAINS)} and the losing ones cost ${usd(Math.abs(LAST12_LOSSES))}.`],
               ['Changing markets', 'Returns today are lower than in the 2020 to 2021 bull run, which is why this page leads with the last 12 months rather than the six-year average. Every model is trained only on data from before the months it trades.'],
               ['Exchange risk', 'Your money stays with Bybit, in an account in your name. Only the amount you choose to trade needs to be there; the rest of your savings stays wherever you keep it.'],
-              ['Account size and uptime', 'The engine suits small and mid-size accounts, because the coins it trades have limited volume. If the server or the exchange has an outage, trading pauses and you can close any position yourself in the Bybit app.'],
+              ['Account size and uptime', 'The engine has limited capacity, so it suits small and mid-size accounts. If the server or the exchange has an outage, trading pauses and you can close any position yourself in the Bybit app.'],
             ].map(([t, b]) => (
               <li key={t} className="bg-panel p-6">
                 <h3 className="font-semibold text-ink">{t}</h3>
@@ -524,10 +523,10 @@ export default function HxQuant() {
           <H2 eyebrow="FAQ">Questions people ask</H2>
           <div className="space-y-3">
             {[
-              ['Can you take my money?', 'No. The key has no withdrawal or transfer permission, so it cannot send funds anywhere. In theory, someone holding a trade key could buy a thin coin at a bad price to move value elsewhere. hxQuant trades only a published list of coins against USDT, and every order shows in your Bybit app, so you would see it at once.'],
-              ['How much will I make?', `Nobody can promise a number. Over the last 12 simulated months ${MAIN.name} averaged ${pct(MAIN.stats.last12)} a month, with ${12 - LAST12_LOSING} of the 12 months profitable. Returns depend on how often the market panics, so some months will be quiet.`],
+              ['Can you take my money?', 'No. The key has no withdrawal or transfer permission, so it cannot send funds anywhere. In theory, someone holding a trade key could buy a thin coin at a bad price to move value elsewhere. hxQuant trades only a fixed list of coins against USDT, and every order shows in your Bybit app, so you would see it at once.'],
+              ['How much will I make?', `Nobody can promise a number. Over the last 12 simulated months ${MAIN.name} averaged ${pct(MAIN.stats.last12)} a month, with ${12 - LAST12_LOSING} of the 12 months profitable. Returns vary with market conditions, so some months will be quieter than others.`],
               ['Can I see real-money results?', `Yes. ${MAIN.name} has traded real money since ${LIVE_SINCE}, and its account is tracked by AuditZK, a third-party service that verifies performance straight from the exchange. Ask by email or Telegram and I will share the verified report.`],
-              ['Why has it not traded for days?', 'It trades only when its conditions are met. In a calm market it can wait for days while your money sits in your account. That is normal.'],
+              ['Why has it not traded for days?', 'It trades only when its conditions are met, which can mean days without a trade while your money waits in your account. That is normal.'],
               ['Can I take my money out?', 'Yes, at any time: it is your account. Delete the key first so the bot stops, then sell any coins and withdraw as usual.'],
               ['What happens if the server goes down?', 'Trading pauses until it is back, which can delay a sale. You can always close any position yourself in the Bybit app.'],
               ['Does it use leverage or futures?', 'No. It buys and sells coins on the spot market only, so you can never owe more than you put in.'],

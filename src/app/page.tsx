@@ -403,8 +403,8 @@ export default function Home() {
                 </span>
               </div>
               <p className="mt-3 leading-relaxed text-ink2">
-                An ML trading engine that buys sharp crypto sell-offs and sells the recovery, inside the client&apos;s own exchange
-                account with a trade-only key that cannot withdraw.
+                An ML crypto trading engine that runs inside the client&apos;s own exchange account, with a trade-only key that cannot
+                withdraw.
               </p>
               <dl className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-line bg-line text-center">
                 {[

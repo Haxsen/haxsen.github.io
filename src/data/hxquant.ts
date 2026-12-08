@@ -539,8 +539,8 @@ export const TRADERS: Trader[] = [
   }
 ]
 
-/** Rebuilt Sep 2019 to Aug 2020 test: the COVID crash (Mar 2020) and the MATIC drop (Dec 2019). */
-export const PRE_YEAR: Record<string, { covid: number; dec19: number }> = {"acam4": {"covid": -0.4575, "dec19": -0.3789}, "acam5": {"covid": -0.4931, "dec19": -0.2153}, "ac7": {"covid": -0.4306, "dec19": -0.3621}, "bh2": {"covid": -0.4746, "dec19": -0.379}}
+/** Rebuilt Sep 2019 to Aug 2020 test: the COVID crash (Mar 2020). */
+export const PRE_YEAR: Record<string, { covid: number }> = {"acam4": {"covid": -0.4575}, "acam5": {"covid": -0.4931}, "ac7": {"covid": -0.4306}, "bh2": {"covid": -0.4746}}
 
 export interface LiveAccount {
   account: string
