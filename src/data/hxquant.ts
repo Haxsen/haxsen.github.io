@@ -47,7 +47,7 @@ export const TRADERS: Trader[] = [
     "role": "Main engine",
     "status": "live",
     "statusNote": "Real money since 16 Nov 2026 · paper bot alongside",
-    "summary": "Buys sudden crashes across 300+ coins. In market-wide panics it also buys Bitcoin and Ethereum. Between trades it can hold Bitcoin, Ethereum or tokenised gold while their trends are up.",
+    "summary": "The version behind the headline results on this page.",
     "stats": {
       "avgMonth": 0.1994,
       "medianMonth": 0.1005,
@@ -171,7 +171,7 @@ export const TRADERS: Trader[] = [
     "role": "Next version",
     "status": "research",
     "statusNote": "Research · needs a bot change before paper trading",
-    "summary": "acam4 plus one hard limit: no single coin may take more than half of the account. In a rebuilt Sep 2019 to Aug 2020 test it cut the worst month from −29.8% to −15.2%.",
+    "summary": "acam4 with a hard limit on how much of the account any single coin can take. In a rebuilt Sep 2019 to Aug 2020 test it cut the worst month from −29.8% to −15.2%.",
     "stats": {
       "avgMonth": 0.1997,
       "medianMonth": 0.1005,
@@ -292,10 +292,10 @@ export const TRADERS: Trader[] = [
   {
     "key": "ac7",
     "name": "Any-Coin AI 7",
-    "role": "Cash between trades",
+    "role": "Simpler version",
     "status": "live",
     "statusNote": "Real money since 4 Nov 2026 · paper bot alongside",
-    "summary": "Buys crashes only and holds plain USDT the rest of the time. In near-total market collapses (80%+ of coins down 15%) it buys the panic hour itself.",
+    "summary": "A simpler version of the engine, trading real money alongside acam4.",
     "stats": {
       "avgMonth": 0.1822,
       "medianMonth": 0.101,
@@ -416,10 +416,10 @@ export const TRADERS: Trader[] = [
   {
     "key": "bh2",
     "name": "Bear Hunter AI 2",
-    "role": "Bear-market variant",
+    "role": "Bear-market version",
     "status": "paper",
     "statusNote": "Paper trading since Nov 2026",
-    "summary": "Any-Coin AI 7 with freer crash buying in bear markets: it can buy the rebound of coins already down 40% or more, each with a 20% stop-loss.",
+    "summary": "Any-Coin AI 7 tuned for bear markets, now paper trading on live prices.",
     "stats": {
       "avgMonth": 0.1908,
       "medianMonth": 0.1,

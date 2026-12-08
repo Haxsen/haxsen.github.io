@@ -244,7 +244,7 @@ export const EXPERIENCE: Role[] = [
     mode: 'Independent',
     bullets: [
       'Open-sourced three Web3 DevSecOps reference builds: a smart-contract security pipeline, hardened Ethereum node infrastructure on EKS, and a multi-chain KMS release engine.',
-      'Built hxQuant, an ML trading engine: a research pipeline on seven years of 1-minute market data with walk-forward training and a 20-check audit of every simulated trade. Live with real money on isolated Bybit sub-accounts since Nov 2026.',
+      'Built hxQuant, an ML trading engine: a research pipeline on seven years of market data with walk-forward training and a 20-check audit of every simulated trade. Live with real money on isolated Bybit sub-accounts since Nov 2026.',
       'Designing hxSLST, an ERC-4626 vault that allocates ETH across liquid-staking tokens, and an LST performance dashboard (Go, Next.js, Terraform).',
     ],
     tech: 'Terraform, AWS, GitHub Actions, Foundry, Solidity, Python, Go, Next.js',

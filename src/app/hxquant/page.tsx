@@ -12,7 +12,7 @@ import { ArrowIcon, CheckIcon, CrossIcon, MailIcon, TelegramIcon } from '@/compo
 export const metadata: Metadata = {
   title: 'hxQuant · ML crypto trading engine',
   description:
-    'hxQuant buys sudden crypto crashes and sells the rebound, inside your own Bybit account with a trade-only key that cannot withdraw. Tested on seven years of minute-by-minute market data, now in a live pilot.',
+    'hxQuant is a machine-learning crypto trading engine that buys sharp sell-offs and sells the recovery, inside your own Bybit account with a trade-only key that cannot withdraw. Tested on seven years of market data, now in a live pilot.',
   alternates: { canonical: '/hxquant' },
 }
 
@@ -26,6 +26,9 @@ const LAST12_GAINS = 10_000 * LAST12_VALS.filter((v) => v > 0).reduce((a, v) => 
 const LAST12_LOSSES = 10_000 * LAST12_VALS.filter((v) => v < 0).reduce((a, v) => a + v, 0)
 const PROFITABLE = Object.values(MAIN.monthly).filter((v) => v > 0).length
 const INTEREST = `mailto:${PERSON.email}?subject=hxQuant%20private%20beta`
+const LIVE_REPORT = `mailto:${PERSON.email}?subject=hxQuant%20verified%20live%20record`
+const AUDITZK = 'https://www.auditzk.com/'
+const LIVE_SINCE = '16 Nov 2026' // acam4 on real money
 
 const STATUS: Record<TraderStatus, { label: string; cls: string }> = {
   live: { label: 'Live', cls: 'border-accent/50 text-accent' },
@@ -67,8 +70,8 @@ export default function HxQuant() {
             A trading bot that buys crypto panics and sells the rebound, inside your own exchange account.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink2">
-            hxQuant watches more than 300 coins on Bybit around the clock. When a coin suddenly crashes, it buys at the panic
-            price and sells into the bounce. Your money never leaves your account, and the bot has no permission to withdraw it.
+            hxQuant watches the Bybit market around the clock and steps in when a sharp sell-off is likely to recover. Your money
+            never leaves your account, and the bot has no permission to withdraw it.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={INTEREST} className="btn-primary">
@@ -82,7 +85,7 @@ export default function HxQuant() {
           <ul className="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
             {[
               ['Your account, your money', 'You give a trade-only key. It cannot withdraw or transfer a single coin.'],
-              ['Seven years of minute-by-minute testing', 'Sep 2019 to Sep 2026, including the 2020 COVID crash and the 2022 bear market.'],
+              ['Seven years of testing', 'Sep 2019 to Sep 2026, including the 2020 COVID crash and the 2022 bear market.'],
               ['Spot only', 'No leverage, no futures, no borrowing. The worst case is a losing trade, never a debt.'],
             ].map(([t, b]) => (
               <li key={t} className="bg-panel p-6">
@@ -97,19 +100,17 @@ export default function HxQuant() {
       {/* How it works */}
       <section className="border-b border-line py-20 sm:py-24">
         <div className="page">
-          <H2 eyebrow="How it works">The bot waits for panic, buys it, and sells the rebound</H2>
+          <H2 eyebrow="How it works">It trades the moments when the odds are on its side</H2>
           <p className="max-w-3xl leading-relaxed text-ink2">
-            Crypto coins often drop 10% or more within minutes when sellers rush out, then bounce back within hours. That is the
-            moment it trades.
+            Crypto prices often overshoot when sellers rush out, then recover. hxQuant is built to trade those moments, and to do
+            nothing the rest of the time.
           </p>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ['Scan', 'At the start of every hour it checks every coin on its list of 300+ Bybit coins: price, volume, and how the whole market is moving.'],
-              ['Pick', 'A machine-learning model trained on years of 1-minute price data rates each coin: if it suddenly crashes in the next hour, how likely is a bounce?'],
-              ['Set the traps', 'For coins it rates well, it places buy orders well below today’s price, typically about 200 orders across 100+ coins. They fill only if the price really falls that far.'],
-              ['Wait', 'In a calm market most orders never fill and the money stays in cash. No panic, no trade: that is by design.'],
-              ['Buy the panic, sell the bounce', 'When a crash hits an order, the bot owns the coin at the panic price and sells on the rebound. Every trade has a stop-loss and a time limit of about two days.'],
-              ['Market-wide crashes', 'When most of the market falls at once, separate rules buy the deepest hours of the panic, including Bitcoin and Ethereum.'],
+              ['Watch', 'It monitors a broad list of Bybit coins around the clock, along with how the whole market is moving.'],
+              ['Choose', 'A machine-learning model, trained on years of market history, decides which opportunities are worth taking.'],
+              ['Trade', 'It buys only when its conditions are met and sells by fixed, tested rules. Every position has a stop-loss.'],
+              ['Wait', 'When nothing qualifies, it does nothing and your money waits. Quiet days with no trades are normal, by design.'],
             ].map(([t, b], i) => (
               <li key={t} className="card p-5">
                 <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
@@ -118,17 +119,12 @@ export default function HxQuant() {
               </li>
             ))}
           </ol>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <p className="text-sm leading-relaxed text-ink2">
-              <span className="font-semibold text-ink">Between trades,</span> part of the cash can be held in Bitcoin, Ethereum or
-              tokenised gold while their trends are up. Otherwise it stays in USDT.
-            </p>
-            <p className="text-sm leading-relaxed text-ink2">
-              <span className="font-semibold text-ink">What the AI does, and does not do.</span> Machine learning chooses which dips
-              are worth buying. Fixed, tested rules set trade size, exits and risk limits. The bot does not predict prices and
-              never uses leverage. Every model was trained only on data from before the months it traded.
-            </p>
-          </div>
+          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-ink2">
+            <span className="font-semibold text-ink">What the AI does, and does not do.</span> Machine learning picks the trades.
+            Fixed, tested rules control trade size, exits and risk limits. The bot never uses leverage, and every model was trained
+            only on data from before the months it traded. The exact models and rules are proprietary, but nothing is hidden from
+            you: every order shows in your own Bybit app as it happens.
+          </p>
         </div>
       </section>
 
@@ -211,9 +207,8 @@ export default function HxQuant() {
         <div className="page">
           <H2 id="traders" eyebrow="The traders">One engine, four tested versions</H2>
           <p className="max-w-3xl leading-relaxed text-ink2">
-            Each version survived hundreds of tested rule changes. All buy crashes and sell rebounds; they differ in what they do
-            between trades and in a market-wide crash. Paper bots trade live prices with simulated orders, so their record can be
-            compared with the real-money accounts.
+            Each version survived hundreds of tested changes. They share one engine and differ in how they balance return and
+            risk. Paper bots trade live prices with simulated orders, so their record can be compared with the real-money accounts.
           </p>
           <ul className="mt-10 grid gap-4 md:grid-cols-2">
             {TRADERS.map((t) => (
@@ -266,6 +261,21 @@ export default function HxQuant() {
           <p className="mt-3 text-xs text-muted">
             {MAIN.name}, simulated on the coin list the Bybit bot trades, {SIM_WINDOW}. Fees, slippage and volume limits included.
           </p>
+
+          <div className="card mt-6 flex flex-col gap-4 border-accent/40 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-2xl text-sm leading-relaxed text-ink2">
+              <span className="font-semibold text-ink">Verified real-money record.</span> {MAIN.name} has traded real money since{' '}
+              {LIVE_SINCE}. Its account is tracked by{' '}
+              <a href={AUDITZK} target="_blank" rel="noopener noreferrer" className="link">
+                AuditZK
+              </a>
+              , a third-party service that builds a verified track record straight from Bybit through a read-only key, without
+              exposing individual trades. Ask and I will share the report.
+            </p>
+            <a href={LIVE_REPORT} className="btn-ghost flex-none self-start sm:self-auto">
+              <MailIcon /> Request the verified report
+            </a>
+          </div>
 
           <div className="mt-10">
             <GrowthChart traders={TRADERS} defaultKey={MAIN.key} />
@@ -333,10 +343,10 @@ export default function HxQuant() {
               <ul className="mt-4 space-y-2.5 text-sm text-ink2">
                 {[
                   'Every coin as it was listed at the time, including coins that later collapsed or were delisted.',
-                  'Trading fees, slippage, and a cap on how much of each minute’s volume an order may take.',
-                  'A buy order fills only when the price trades through it, as a real order would.',
+                  'Trading fees, slippage, and a cap on how much of the market’s volume an order may take.',
+                  'Orders fill only at prices the market actually traded, as real orders would.',
                   'Every model trained only on data from before the months it traded (walk-forward).',
-                  'Each simulated trade checked against 1-minute prices by a separate 20-check audit.',
+                  'Every simulated trade re-checked by a separate 20-check audit.',
                 ].map((x) => (
                   <li key={x} className="flex gap-2.5">
                     <CheckIcon className="mt-0.5 h-3.5 w-3.5 flex-none text-accent" />
@@ -401,8 +411,7 @@ export default function HxQuant() {
             <p className="border-t border-line px-5 py-3 text-xs text-muted">Balances in USDT, as of {LIVE_AS_OF}.</p>
           </div>
           <p className="mt-6 max-w-3xl leading-relaxed text-ink2">
-            Both live accounts are down so far. Most of the loss came from one coin, ASTER, which kept falling after the bots
-            bought it. A few weeks is far too short to judge either way: in the simulation, {LAST12_LOSING} of the last 12 months
+            Both live accounts are down so far, mostly from a single coin that kept falling. A few weeks is far too short to judge either way: in the simulation, {LAST12_LOSING} of the last 12 months
             lost money.
             Judge hxQuant on this table as it grows.
           </p>
@@ -420,12 +429,12 @@ export default function HxQuant() {
           </p>
           <ul className="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2">
             {[
-              ['Sudden crashes', `Crashes are where the engine buys, though one as fast as March 2020 can still pull an account down for a few days. With no leverage nothing can be liquidated, and in simulation ${MAIN.name} was back at its high within about a month.`],
-              ['One coin going wrong', 'Orders are spread across 100+ coins and every position has a stop-loss. acam5 adds a hard cap on how much of the account any single coin can take.'],
+              ['Sudden crashes', `A crash as fast as March 2020 can still pull an account down for a few days. With no leverage nothing can be liquidated, and in simulation ${MAIN.name} was back at its high within about a month.`],
+              ['One coin going wrong', 'Trades are spread across many coins and every position has a stop-loss. acam5 adds a hard cap on how much of the account any single coin can take.'],
               ['Losing months', `Expect a few. In simulation ${12 - LAST12_LOSING} of the last 12 months were profitable: on a $10,000 stake the winning months made ${usd(LAST12_GAINS)} and the losing ones cost ${usd(Math.abs(LAST12_LOSSES))}.`],
               ['Changing markets', 'Returns today are lower than in the 2020 to 2021 bull run, which is why this page leads with the last 12 months rather than the six-year average. Every model is trained only on data from before the months it trades.'],
               ['Exchange risk', 'Your money stays with Bybit, in an account in your name. Only the amount you choose to trade needs to be there; the rest of your savings stays wherever you keep it.'],
-              ['Account size and uptime', 'The engine suits small and mid-size accounts, because the best dips are in smaller coins. If the server or the exchange has an outage, trading pauses and you can close any position yourself in the Bybit app.'],
+              ['Account size and uptime', 'The engine suits small and mid-size accounts, because the coins it trades have limited volume. If the server or the exchange has an outage, trading pauses and you can close any position yourself in the Bybit app.'],
             ].map(([t, b]) => (
               <li key={t} className="bg-panel p-6">
                 <h3 className="font-semibold text-ink">{t}</h3>
@@ -517,7 +526,8 @@ export default function HxQuant() {
             {[
               ['Can you take my money?', 'No. The key has no withdrawal or transfer permission, so it cannot send funds anywhere. In theory, someone holding a trade key could buy a thin coin at a bad price to move value elsewhere. hxQuant trades only a published list of coins against USDT, and every order shows in your Bybit app, so you would see it at once.'],
               ['How much will I make?', `Nobody can promise a number. Over the last 12 simulated months ${MAIN.name} averaged ${pct(MAIN.stats.last12)} a month, with ${12 - LAST12_LOSING} of the 12 months profitable. Returns depend on how often the market panics, so some months will be quiet.`],
-              ['Why has it not traded for days?', 'It only buys sudden crashes. In a calm market its orders sit below the price and do not fill, and your money stays in cash or in Bitcoin, Ethereum or gold. That is normal.'],
+              ['Can I see real-money results?', `Yes. ${MAIN.name} has traded real money since ${LIVE_SINCE}, and its account is tracked by AuditZK, a third-party service that verifies performance straight from the exchange. Ask by email or Telegram and I will share the verified report.`],
+              ['Why has it not traded for days?', 'It trades only when its conditions are met. In a calm market it can wait for days while your money sits in your account. That is normal.'],
               ['Can I take my money out?', 'Yes, at any time: it is your account. Delete the key first so the bot stops, then sell any coins and withdraw as usual.'],
               ['What happens if the server goes down?', 'Trading pauses until it is back, which can delay a sale. You can always close any position yourself in the Bybit app.'],
               ['Does it use leverage or futures?', 'No. It buys and sells coins on the spot market only, so you can never owe more than you put in.'],

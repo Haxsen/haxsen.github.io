@@ -12,6 +12,7 @@ import {
   PLATFORM,
   SECURITY_PROJECTS,
 } from '@/data/profile'
+import { TRADERS } from '@/data/hxquant'
 import { ArrowIcon, CheckIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, ShieldIcon, TelegramIcon } from '@/components/Icons'
 
 export const metadata: Metadata = {
@@ -27,6 +28,10 @@ const GATE = [
   { stage: 'checkov', tool: 'terraform', result: '80 passed · 0 failed' },
   { stage: 'opa', tool: 'web3 rego policies', result: '23/23 tests' },
 ]
+
+// hxQuant main engine, for the product card's "months profitable" figure (same source as /hxquant)
+const HXQ = TRADERS.find((t) => t.key === 'acam4') ?? TRADERS[0]
+const HXQ_PROFITABLE = Object.values(HXQ.monthly).filter((v) => v > 0).length
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -398,13 +403,13 @@ export default function Home() {
                 </span>
               </div>
               <p className="mt-3 leading-relaxed text-ink2">
-                An ML trading engine that buys sudden crypto crashes and sells the rebound, inside the client&apos;s own exchange
+                An ML trading engine that buys sharp crypto sell-offs and sells the recovery, inside the client&apos;s own exchange
                 account with a trade-only key that cannot withdraw.
               </p>
               <dl className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-line bg-line text-center">
                 {[
-                  ['7 yrs', 'minute-level backtest'],
-                  ['300+', 'coins scanned hourly'],
+                  ['7 yrs', 'of backtesting'],
+                  [`${HXQ_PROFITABLE}/${HXQ.stats.months}`, 'months profitable (simulated)'],
                   ['Spot', 'no leverage, no futures'],
                 ].map(([v, l]) => (
                   <div key={l} className="bg-bg/60 px-2 py-3">

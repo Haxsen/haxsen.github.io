@@ -51,7 +51,7 @@ DevSecOps engineer with 6+ years building and running production infrastructure 
 ### Haxsen — DevSecOps Engineer
 **Independent | Feb 2026 – Present**
 - Open-sourced the three Web3 DevSecOps reference builds above.
-- Built hxQuant, an ML crypto trading engine: a research pipeline on seven years of 1-minute market data with walk-forward model training and a 20-check audit of every simulated trade. Live with real money on isolated Bybit sub-accounts since Nov 2026, with paper bots alongside for comparison.
+- Built hxQuant, an ML crypto trading engine: a research pipeline on seven years of market data with walk-forward model training and a 20-check audit of every simulated trade. Live with real money on isolated Bybit sub-accounts since Nov 2026, with paper bots alongside for comparison.
 - Designing hxSLST, an ERC-4626 vault that allocates ETH across liquid-staking tokens, and built an LST performance dashboard (Go, Next.js, Terraform).
 
 ### [Puffer Finance](https://puffer.fi) — Site Reliability Engineer (Backend / DevOps)
