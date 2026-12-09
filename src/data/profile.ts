@@ -350,6 +350,6 @@ export const OTHER_WORK = [
 ]
 
 export const EDUCATION = {
-  degree: 'BSc Computer Engineering',
+  degree: 'BS Computer Engineering',
   school: 'National University of Sciences and Technology (NUST), Islamabad',
 }
