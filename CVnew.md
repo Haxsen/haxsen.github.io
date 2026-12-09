@@ -56,18 +56,19 @@ DevSecOps engineer with 6+ years building and running production infrastructure 
 
 ### [Puffer Finance](https://puffer.fi) — Site Reliability Engineer (Backend / DevOps)
 **Remote | Mar 2024 – Feb 2026**
-- Designed and shipped the automated ETH withdrawal service that calls protocol contracts on schedule (TypeScript, AWS ECS, Secrets Manager, CloudWatch), resolving a liquidity bottleneck.
-- Cut infrastructure cost by $5,000/month by leading the backend migration from AWS to GCP with Terraform.
-- Built a Slack app for database access requests with approvals, tightening production access control and audit.
+- Restored stuck EigenLayer withdrawals after the previous backend team left: rebuilt the withdrawal service with the smart contract team and wrote a scheduled TypeScript task runner (Docker on AWS ECS, EventBridge) with Slack logging and alarms. It ran daily with no missed runs for 7 months.
+- Took a funded operations wallet's key out of engineers' reach: a new key in an isolated Secrets Manager secret, readable only by the admin and the one service that signs with it.
+- After the Bybit hack, replaced shared database logins with a Slack app: request, manager approval, then a temporary, auto-expiring database user, with every grant logged.
+- Cut cloud spend by $5,000/month by removing unused AWS services (MSK, OpenSearch, idle EC2, Managed Blockchain); later moved the backend to GCP in Terraform under a Google Cloud grant.
 - Ran 7+ services across staging and production (ECS, EC2, Lambda) against 99.9% uptime SLOs.
-- Deployed the UniFi testnet: an OP Stack L2 rollup with a Blockscout explorer, on EC2 with Nginx, ACM TLS and Docker Compose.
+- Deployed the UniFi testnet: an OP Stack L2 rollup with a Blockscout explorer, on EC2 behind a load balancer (ACM TLS), with Nginx and Docker Compose.
 
-*Tech: TypeScript, Python, Node.js, PostgreSQL, Docker, AWS, GCP, Terraform, GitHub Actions, Ethers.js, EigenLayer, multisig.*
+*Tech: TypeScript, Python, Node.js, PostgreSQL, Docker, AWS, GCP, Terraform, GitHub Actions, Grafana, Prometheus, Ethers.js, EigenLayer, multisig.*
 
 ### [Curfluffle — World War 0x](https://www.worldwar0x.com/) — Software Engineer (Backend / DevOps)
 **Remote | Jan 2023 – Mar 2024**
-- Built the backend and release infrastructure for World War 0x, a multiplayer shooter with Solana wallet and NFT features, shipped on PC, WebGL, iOS and Android.
-- Improved game security by moving logic to a PHP + MySQL backend server.
+- Built the backend and release infrastructure for World War 0x, a multiplayer shooter with Solana wallet and NFT features, shipped on PC (Steam, with an auto-updating launcher), WebGL, iOS and Android.
+- Kept third-party API keys off the game client with a PHP proxy, and added logging to catch cheaters in sponsored tournaments.
 - Raised runtime performance 135% through profiling and optimisation; led a team of four.
 
 ### Government of Pakistan (R&D) — Computer Engineer (Full-stack)
@@ -91,4 +92,4 @@ DevSecOps engineer with 6+ years building and running production infrastructure 
 
 ## Education
 
-**BSc Computer Engineering** — National University of Sciences and Technology (NUST), Islamabad, Pakistan
+**BS Computer Engineering** — National University of Sciences and Technology (NUST), Islamabad, Pakistan
